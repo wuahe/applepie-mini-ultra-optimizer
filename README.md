@@ -33,6 +33,39 @@
 
 ---
 
+## 製作與開發工具（Tools Used）
+
+本專案的分析、拆包驗證、原位修補腳本撰寫與排錯皆透過以下工具協作完成：
+- **[Google Antigravity](https://antigravity.google/)** — AI Agent 開發與除錯協作（負責 OTA 格式拆解、APK/設定檔診斷、撰寫原位修改與 CrAU v2 打包驗簽腳本、逐步排解車機刷機報錯）
+- **Python 3（標準函式庫）** — 撰寫 `optimize_apm1688.py`（Protobuf 編解碼、ext4 讀取與同長度原位覆寫、LZMA 重壓縮、OTA 偏移計算與校驗）
+- **OpenSSL CLI** — AOSP `testkey` 驗證、CrAU v2 RSA-SHA256 雙簽章與 SignApk Whole-file PKCS#7 簽章
+- **Bugjaeger（Android）** — 車上免電腦透過 Pixel 10 Pro 連接車機無線 ADB（Port `5555`）進行免刷機調校與診斷
+
+---
+
+## 完整改造與實戰排錯過程（How It Was Built）
+
+整個從分析到成功刷機上路的流程如下，可供其他車友或使用 Google Antigravity 客製化韌體時參考：
+
+1. **韌體拆包與可行性檢查**：
+   - 使用 Google Antigravity 拆解官方 2.48 GB `APM1688.zip`，確認為高通 `bengal`（SM6115）標準 A/B OTA（`payload.bin` 內含 `ext4` 分區）。
+   - 驗證外層與內層簽章皆採用 AOSP 公開 `testkey`，且頂層 `vbmeta` 已關閉 dm-verity（`flags=0x1`），確認具備安全修改條件。
+2. **問題根因定位**：
+   - 檢視 `vendor/etc/wifi/WCNSS_qcom_cfg.ini`、`wpa_supplicant`、`vendor/build.prop`、`system/build.prop` 與車機系統 APK（`ApplePieSetting.apk`、`SystemUpdater.apk`、`UsbService.apk`）。
+   - 揪出 Wi-Fi 慢連主因（插電車機啟用手機省電休眠、DFS 慢速掃描、廣播過濾、隨機 MAC、NUD 誤判、高通 CNE 干擾、`wpa_supplicant -dd`）與畫面卡死／重開主因（8GB RAM 卻鎖死 `128m/256m` 記憶體上限、缺少高通 SSR 獨立重啟）。
+   - 同步從 `ApplePieSetting.apk` 查出車機內建無線 ADB 快捷開關（連點 ApplePie 版本號 8 次開啟 Port `5555`）。
+3. **同長度原位修改（Zero-Risk Ext4 Patching）**：
+   - 不重建 `ext4` 檔案系統、不動 `boot`/`dtbo`/`vbmeta` 與二進位檔，直接對 4 個純文字設定檔做「同位元組長度原位覆寫」，100% 保留 SELinux 權限與檔案系統結構。
+4. **上車實測並逐一打通 3 個刷機報錯**：
+   - **關卡 1：`MSG_ANDROID_FILE_ERROR`** → 反組譯 `SystemUpdater.apk` 並比對原廠檔頭，發現原廠 ZIP 最前面有 **40 bytes 專屬檔頭**（`applepie` + 32 個 `0x00`），且記憶卡須放對齊新偏移量的 `applepie_update.json`；補回檔頭並產出對應 JSON 後通過。
+   - **關卡 2：`EngineErrorCode: null (29)`（`kDownloadOperationHashMismatch`）** → 比對 `update_metadata.proto`，修正 `InstallOperation` 的 `data_sha256_hash` 欄位編號為 **field `8`** 後，全部 2,573 個區塊全數寫入通過。
+   - **關卡 3：`EngineErrorCode: null / 18`（`kDownloadPayloadPubKeyVerificationError`）** → 實測原廠 `APM1688.zip` 確認 CrAU v2 檔尾簽章雜湊範圍**不包含**中段的 `metadata_signature`；修正後順利完成刷機並自動重啟進入主畫面。
+5. **實測驗證與封裝開源**：
+   - 實際上路測試，連接 Pixel 10 Pro 熱點速度明顯變快。
+   - 將整套驗證通過的流程整合為單檔腳本 `optimize_apm1688.py`（加入 4 項防呆檢查與 5 項自動校驗），移除所有原廠檔案後開源分享。
+
+---
+
 ## 環境需求
 
 - **Python 3.8+**（僅使用標準函式庫，免安裝任何第三方 pip 套件）
