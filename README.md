@@ -36,7 +36,7 @@
 ## 製作與開發工具（Tools Used）
 
 本專案的分析、拆包驗證、原位修補腳本撰寫與排錯皆透過以下工具協作完成：
-- **[Google Antigravity](https://antigravity.google/)** — AI Agent 開發與除錯協作（負責 OTA 格式拆解、APK/設定檔診斷、撰寫原位修改與 CrAU v2 打包驗簽腳本、逐步排解車機刷機報錯）
+- **[Google Antigravity](https://antigravity.google/)**（AI 模型：**Gemini 4 Neon**）— AI Agent 開發與除錯協作（負責 OTA 格式拆解、APK/設定檔診斷、撰寫原位修改與 CrAU v2 打包驗簽腳本、逐步排解車機刷機報錯）
 - **Python 3（標準函式庫）** — 撰寫 `optimize_apm1688.py`（Protobuf 編解碼、ext4 讀取與同長度原位覆寫、LZMA 重壓縮、OTA 偏移計算與校驗）
 - **OpenSSL CLI** — AOSP `testkey` 驗證、CrAU v2 RSA-SHA256 雙簽章與 SignApk Whole-file PKCS#7 簽章
 - **Bugjaeger（Android）** — 車上免電腦透過 Pixel 10 Pro 連接車機無線 ADB（Port `5555`）進行免刷機調校與診斷
