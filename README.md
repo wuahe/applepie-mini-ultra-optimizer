@@ -1,5 +1,11 @@
 # ApplePie mini Ultra (APM1688) Firmware Optimizer
 
+<p align="center">
+  <img src="https://www.navlynx.com.tw/images/ApplePie%20mini%20UltraII.png" alt="NAVLYNX ApplePie mini Ultra" width="240" />
+</p>
+
+> 🔍 **機型辨識提醒**：ApplePie mini Ultra 第一代（`APM1688`）與第二代 Ultra II（`APM1688S`）外觀極為相似，動手前請務必至車機 **「首頁 → 設定 → ApplePie 版本」** 確認版本號開頭為 **`APM1688`**。
+
 針對 **NAVLYNX ApplePie mini Ultra 第一代（`APM1688` / Qualcomm Snapdragon 662 `SM6115` / 8GB RAM）** 的 Android 13 原廠韌體所製作的**輕量、安全、可重現**一鍵優化工具。
 
 > ⚠️ **免責聲明與刷機風險提醒**
