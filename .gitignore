@@ -1,0 +1,19 @@
+# Official & generated firmware files (NEVER commit vendor binaries!)
+*.zip
+*.img
+*.bin
+*.apk
+applepie_update.json
+
+# Keys & signatures
+*.pem
+*.pk8
+*.der
+*.key
+
+# Personal / OS / Python cache
+HANDOVER.md
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/
