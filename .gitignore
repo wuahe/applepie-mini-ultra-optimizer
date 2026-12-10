@@ -14,6 +14,8 @@ applepie_update.json
 # Personal / OS / Python cache
 HANDOVER.md
 ADB_SCRCPY_GUIDE.md
+device.env
+fb_*.png
 .DS_Store
 __pycache__/
 *.pyc
