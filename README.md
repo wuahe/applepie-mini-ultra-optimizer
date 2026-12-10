@@ -4,7 +4,7 @@
   <img src="https://www.navlynx.com.tw/images/ApplePie%20mini%20UltraII.png" alt="NAVLYNX ApplePie mini Ultra" width="240" />
 </p>
 
-> 🔍 **機型辨識提醒**：ApplePie mini Ultra 第一代（`APM1688`）與第二代 Ultra II（`APM1688S`）外觀極為相似，動手前請務必至車機 **「首頁 → 設定 → ApplePie 版本」** 確認版本號開頭為 **`APM1688`**。
+> 🔍 **機型辨識提醒**：ApplePie mini Ultra 第一代（`APM1688`）與第二代 Ultra II（`APM1688S`）外觀極為相似，動手前請務必至車機主畫面左側齒輪 **「設定」→ 滑到最底部「ApplePie mini Ultra 版本」** 確認版本號開頭為 **`APM1688`**。
 
 針對 **NAVLYNX ApplePie mini Ultra 第一代（`APM1688` / Qualcomm Snapdragon 662 `SM6115` / 8GB RAM）** 的 Android 13 原廠韌體所製作的**輕量、安全、可重現**一鍵優化工具。
 
@@ -129,10 +129,12 @@ python3 optimize_apm1688.py APM1688.zip
    - 車機連上後，進該 Wi-Fi 詳細設定將隱私權改為 **「使用裝置 MAC 位址」**。
 2. **關閉 Play 商店自動更新**：
    - Play 商店 → 設定 → 網路偏好設定 → 自動更新應用程式 → **不要自動更新應用程式**（避免每次冷開機連上網就在背景狂更新造成前 5 分鐘卡頓）。
-3. **防止 YouTube 畫面凍結**：
+3. **防止 YouTube 畫面凍結（特別針對福斯 VW MIB 等原車主機）**：
+   - 車機左側齒輪 **「設定」** → 開啟 **「畫面修復模式(i 幀)」**（強制定期重送 CarPlay H.264 關鍵幀，大幅減少播影片時原車螢幕定格）。
    - 播放 YouTube 時進齒輪設定 → **關閉「環境模式（Ambient mode）」**，並將 Wi-Fi 畫質設為「數據節省模式」或 `720p`。
-4. **保留懸浮球同時解除「彈出式視窗無法點擊」**（Android 13 Untrusted Touch 保護）：
-   - 車機開啟 **ApplePie 設定** → **快速連點「ApplePie 版本號」8 次** 開啟無線 ADB（固定 Port `5555`，免配對碼，重開機自動關閉）。
+4. **開啟「開發人員選項」與無線 ADB（保留「快捷小圓點」同時解除彈出視窗無法點擊）**：
+   - **開啟開發人員選項**：車機左側齒輪 **「設定」** → 往下滑點 **「更多設定」** → 滑到最底部點 **「關於平板電腦」** → 滑到最底部連點 **「版本號碼」7 次** → 返回上一頁點 **「系統」** → **「開發人員選項」** → 確認開啟 **「使用開發人員選項」**、**「USB 偵錯」**（可一併開啟 **「停用 ADB 授權逾時」**；請勿開啟「無線偵錯」）。
+   - **開啟無線 ADB（Port `5555`）**：回到左側齒輪 **「設定」** → 滑到最底部連點 **「ApplePie mini Ultra 版本」8 次**（重開機自動關閉）。
    - 用手機（如 Bugjaeger）或電腦連線後執行（關機重開依然有效）：
      ```sh
      settings put global block_untrusted_touches 0
