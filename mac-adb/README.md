@@ -39,15 +39,17 @@ brew install android-platform-tools scrcpy
 1. **查看車機 IP**：
    - 車機插上 5V 充電器，等待約 30～45 秒自動連上家中 Wi-Fi（或手機熱點）。
    - 至家中路由器管理頁、手機熱點「已連線裝置」，或車機「更多設定 → 網路和網際網路 → Wi-Fi」查看車機 IP。
-2. **建立本機 IP 設定檔**：
+2. **建立本機 IP 設定檔**（請先進入 `mac-adb` 資料夾）：
    ```bash
+   cd mac-adb
    cp device.env.example device.env
    ```
-   打開 `device.env`，將 `DEVICE_IP` 改為您查到的車機 IP（例如 `192.168.1.50`）。
+   打開 `mac-adb/device.env`，將 `DEVICE_IP` 改為您查到的車機 IP（例如 `192.168.1.50`）。
 3. **一鍵連線＋投影到 Mac 桌面**：
    ```bash
    ./connect_mac.sh
    ```
+   *(若在專案根目錄執行，直接打 `./mac-adb/connect_mac.sh` 即可，腳本會自動讀取 `mac-adb/device.env`。)*
    - 預設以 `--no-audio` 靜音模式啟動（最穩、不閃斷）。
    - 若需要同步從 Mac 播放車機聲音，可加上 `--audio`：
      ```bash

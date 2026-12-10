@@ -146,9 +146,10 @@ python3 optimize_apm1688.py APM1688.zip
 
 不想窩在車上低頭戳中控螢幕設定 App 或排錯？可將 ApplePie mini Ultra 拔上樓插 5V 充電器，透過無線 ADB ＋ `scrcpy` 直接把車機畫面投到 Mac 桌面，用滑鼠鍵盤操作與即時健檢。
 
-- 完整操作與常用 ADB 指南：[MAC_SCRCPY_GUIDE.md](MAC_SCRCPY_GUIDE.md)
-- 本機 IP 設定範本：[device.env.example](device.env.example)（複製為 `device.env` 填入自己的車機 IP，已加入 `.gitignore` 不會上傳）
-- 一鍵連線投影腳本：[connect_mac.sh](connect_mac.sh)（執行 `./connect_mac.sh` 自動讀取 `device.env` 並啟動 `scrcpy`）
+所有 Mac 投影工具與設定皆獨立整理在 [`mac-adb/`](mac-adb/) 資料夾：
+- 完整操作與常用 ADB 指南：[mac-adb/README.md](mac-adb/README.md)
+- 本機 IP 設定範本：[mac-adb/device.env.example](mac-adb/device.env.example)（複製為 `mac-adb/device.env` 填入自己的車機 IP，已加入 `.gitignore` 不會上傳）
+- 一鍵連線投影腳本：[mac-adb/connect_mac.sh](mac-adb/connect_mac.sh)（執行 `./mac-adb/connect_mac.sh` 自動讀取 `mac-adb/device.env` 並啟動 `scrcpy`）
 
 ---
 
